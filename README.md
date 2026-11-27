@@ -66,6 +66,7 @@ There is no compile step. `npm run build` is intentionally a no-op because the d
 ├── main.js         # Phrase generator, filters, gallery rendering
 ├── images.png      # Local reaction image
 ├── images2.png     # Local reaction image used in project materials
+├── assets/memes/   # Local Gen Z, Gen Alpha, and brainrot meme images
 └── vercel.json     # Static deployment configuration
 ```
 
@@ -89,7 +90,7 @@ The visual tokens live at the top of `styles.css`, so colors, shadows, and spaci
 
 ## A small note on the images
 
-The public gallery currently uses image URLs from Imgflip and Know Your Meme. If you fork the project for a public launch, replace those URLs with assets you own or have permission to use. The JavaScript includes a graceful fallback so one unavailable image does not break the page.
+The original gallery still contains a few image URLs from Imgflip and Know Your Meme. The new Gen Z, Gen Alpha, and brainrot wave uses local files in `assets/memes/`, so those cards keep working without depending on a remote meme API. If you fork the project for a public launch, replace any third-party assets with images you own or have permission to use. The JavaScript includes a graceful fallback so one unavailable image does not break the page.
 
 ## Why it exists
 
