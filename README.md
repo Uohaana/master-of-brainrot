@@ -11,8 +11,8 @@ The project is intentionally lightweight: plain HTML, CSS, and JavaScript, with 
 ## What is inside
 
 - A personality-led homepage with a live meme phrase generator
-- Meme Vault and Gallery pages with 60+ reactions
-- Filterable meme categories: SON, SIGMA, 67, and DAB
+- Meme Vault and Gallery pages with 100+ reactions
+- Filterable meme categories: SON, SIGMA, 67, DAB, GEN Z, GEN ALPHA, and BRAINROT
 - About and Contact pages that keep the same visual language
 - Responsive layout for desktop, tablet, and mobile screens
 - Accessible focus states, skip navigation, lazy-loaded gallery images, and image fallbacks
