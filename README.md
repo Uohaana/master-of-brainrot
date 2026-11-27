@@ -1,59 +1,104 @@
-# Chaos Club
+# Master of Brainrot
 
-A meme-powered landing page with a loud personality, creative energy, and a brand voice that is impossible to ignore.
+### A tiny internet clubhouse for people who think a little chaos makes the best first impression.
 
-## Quick start
+Master of Brainrot is a loud, playful static website built around memes, deadpan copy, and the very serious belief that a brand should have a pulse. It is part meme vault, part creative studio landing page, and part proof that a page can be useful without acting like a corporate brochure.
+
+<img width="850" alt="Master of Brainrot homepage" src="images2.png" />
+
+The project is intentionally lightweight: plain HTML, CSS, and JavaScript, with no framework ceremony and no build pipeline to babysit.
+
+## What is inside
+
+- A personality-led homepage with a live meme phrase generator
+- Meme Vault and Gallery pages with 60+ reactions
+- Filterable meme categories: SON, SIGMA, 67, and DAB
+- About and Contact pages that keep the same visual language
+- Responsive layout for desktop, tablet, and mobile screens
+- Accessible focus states, skip navigation, lazy-loaded gallery images, and image fallbacks
+- Vercel-ready static hosting with no server required
+
+## Controls
+
+| Action | How |
+| --- | --- |
+| Browse pages | Use the navigation in the top bar |
+| Shuffle the vibe | Click **Generate another insult** on the homepage |
+| Filter the vault | Choose a category on the Memes or Gallery page |
+| Open an image | Click any gallery card |
+| Skip navigation | Press `Tab`, then choose **Skip to content** |
+
+## Run it locally
+
+### Requirements
+
+- Python 3.8+ or any static file server
+- A modern browser
+
+### Start the site
 
 ```bash
 git clone https://github.com/Uohaana/master-of-brainrot.git
 cd master-of-brainrot
-```
-
-Then serve the project locally:
-
-```bash
 python -m http.server 8000
 ```
 
-Open:
+Open [http://localhost:8000](http://localhost:8000).
 
-```text
-http://localhost:8000
+You can also use the included npm script:
+
+```bash
+npm run dev
 ```
 
-## Features
+There is no compile step. `npm run build` is intentionally a no-op because the deployable output is the repository itself.
 
-- Bold, internet-native visual identity
-- Multiple pages for branding, gallery, and contact
-- Meme-driven copy and gallery interactions
-- Lightweight static setup with no framework overhead
-- Designed to feel memorable instead of generic
+## Project map
+
+```text
+.
+├── index.html      # Homepage and live meme meter
+├── memes.html      # Filterable meme vault
+├── gallery.html    # Filterable image wall
+├── about.html      # The why behind the project
+├── contact.html    # Contact / collaboration page
+├── styles.css      # Shared visual system and responsive layout
+├── main.js         # Phrase generator, filters, gallery rendering
+├── images.png      # Local reaction image
+├── images2.png     # Local reaction image used in project materials
+└── vercel.json     # Static deployment configuration
+```
+
+## Making it your own
+
+The easiest way to make a new version is to edit the content arrays near the top of `main.js`:
+
+```js
+const memeGalleryData = [
+  {
+    tag: 'SON',
+    label: 'YOUR LABEL',
+    image: 'https://example.com/your-image.jpg'
+  }
+];
+```
+
+Add a phrase to `memePhrases`, or add a new `tag` value and matching filter button if your version of the internet has developed a new dialect.
+
+The visual tokens live at the top of `styles.css`, so colors, shadows, and spacing can be tuned without hunting through every component.
+
+## A small note on the images
+
+The public gallery currently uses image URLs from Imgflip and Know Your Meme. If you fork the project for a public launch, replace those URLs with assets you own or have permission to use. The JavaScript includes a graceful fallback so one unavailable image does not break the page.
 
 ## Why it exists
 
-This project is built for personality first. The point is not to feel balanced or corporate. The point is to be instantly recognisable, playful, and a little chaotic in the best possible way.
+Because “clean and modern” is not the same thing as memorable. This project started as an experiment in making a web experience that feels like a person made it: a little self-aware, slightly overconfident, and still clear enough to use.
 
-It is a reminder that not every web project needs to look sterile. Some of them should feel alive.
-
-## Local run
-
-### Requirements
-
-- Python 3.x
-- Modern browser
-
-### Start locally
-
-```bash
-python -m http.server 8000
-```
-
-## How it works
-
-This is a static HTML, CSS, and JavaScript project designed for speed and visual punch. The page uses a lightweight structure, playful content, and dynamic sections to create a high-energy experience without adding framework complexity.
-
-The result is a page that is easy to run, easy to modify, and very easy to remember.
+It is not trying to be the final word on internet culture. It is trying to make you grin before you reach the call to action.
 
 ## Credits
 
-Built with HTML, CSS, and JavaScript, with inspiration drawn from meme culture and internet-native branding.
+Built with HTML, CSS, and JavaScript by [Uohaana](https://github.com/Uohaana).
+
+Licensed under the MIT License.

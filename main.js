@@ -83,12 +83,12 @@ const memeGalleryData = [
   { tag: 'SIGMA', label: 'COLD BRAIN', image: 'https://i.imgflip.com/4/2phds1.jpg' },
   { tag: '67', label: 'LOW CONTEXT, HIGH IMPACT', image: 'https://i.kym-cdn.com/entries/icons/original/000/024/580/moarkewl.jpg' },
   { tag: 'DAB', label: 'AURA LIKE A TICKER', image: 'https://i.imgflip.com/4/2nhdpc.jpg' },
-  { tag: 'SON', label: 'I DIDN'T EVEN TRY', image: 'https://i.kym-cdn.com/entries/icons/original/000/001/582/picard-facepalm.jpg' },
+  { tag: 'SON', label: "I DIDN'T EVEN TRY", image: 'https://i.kym-cdn.com/entries/icons/original/000/001/582/picard-facepalm.jpg' },
   { tag: 'SIGMA', label: 'SILENT POWER', image: 'https://i.imgflip.com/4/39xplt.jpg' },
   { tag: '67', label: 'LITTLE BIT OF CHAOS', image: 'https://i.kym-cdn.com/entries/icons/original/000/000/745/nfNeT.jpg' },
   { tag: 'DAB', label: 'CONTROLLED CHAOS', image: 'https://i.imgflip.com/4/5a8p5g.jpg' },
   { tag: 'SON', label: 'THE FACE OF A WIN', image: 'https://i.kym-cdn.com/entries/icons/original/000/010/390/ohyou.jpg' },
-  { tag: 'SIGMA', label: 'DON'T PANIC', image: 'https://i.imgflip.com/4/2w8l54.jpg' },
+  { tag: 'SIGMA', label: "DON'T PANIC", image: 'https://i.imgflip.com/4/2w8l54.jpg' },
   { tag: '67', label: 'ALMOST CALM', image: 'https://i.kym-cdn.com/entries/icons/original/000/016/212/manning.jpg' },
   { tag: 'DAB', label: 'UNFLAPPABLE', image: 'https://i.imgflip.com/4/47m0fh.jpg' },
   { tag: 'SON', label: 'I SAW THE PLAN', image: 'https://i.kym-cdn.com/entries/icons/original/000/000/080/sadafrog.jpg' },
@@ -99,36 +99,67 @@ const memeGalleryData = [
 
 const memePhrase = document.getElementById('meme-phrase');
 const shuffleButton = document.getElementById('shuffle-meme');
+const filterButtons = [...document.querySelectorAll('[data-filter]')];
+const filterStatus = document.querySelector('[data-filter-status]');
 
 function updateMeme() {
   if (!memePhrase) return;
-
-  const nextPhrase = memePhrases[Math.floor(Math.random() * memePhrases.length)];
+  const current = memePhrase.textContent;
+  let nextPhrase = current;
+  while (nextPhrase === current && memePhrases.length > 1) {
+    nextPhrase = memePhrases[Math.floor(Math.random() * memePhrases.length)];
+  }
   memePhrase.textContent = nextPhrase;
 }
 
-function renderGallery() {
+function renderGallery(filter = 'all') {
   const targets = [
     document.getElementById('meme-gallery'),
     document.getElementById('meme-vault')
   ].filter(Boolean);
+  const entries = filter === 'all'
+    ? memeGalleryData
+    : memeGalleryData.filter((entry) => entry.tag === filter);
 
   targets.forEach((container) => {
-    container.innerHTML = memeGalleryData
-      .map(
-        (entry) => `
-          <article class="gallery-tile">
-            <span class="tile-tag">${entry.tag}</span>
-            <img src="${entry.image}" alt="${entry.label}" />
-            <strong>LOL</strong>
-            <h3>${entry.label}</h3>
-            <p>That moment when the strategy is weird, the timing is perfect, and the internet is absolutely not ready.</p>
-          </article>
-        `
-      )
-      .join('');
+    container.innerHTML = entries.map((entry) => `
+      <article class="gallery-tile" data-category="${entry.tag}">
+        <span class="tile-tag">${entry.tag}</span>
+        <a class="tile-image-link" href="${entry.image}" target="_blank" rel="noreferrer" aria-label="Open ${entry.label} image">
+          <img src="${entry.image}" alt="${entry.label}" loading="lazy" decoding="async" />
+        </a>
+        <strong>LOL</strong>
+        <h3>${entry.label}</h3>
+        <p>That moment when the strategy is weird, the timing is perfect, and the internet is absolutely not ready.</p>
+      </article>
+    `).join('');
+
+    container.querySelectorAll('img').forEach((image) => {
+      image.addEventListener('error', () => {
+        image.src = 'images.png';
+        image.alt = 'Local reaction image fallback';
+      }, { once: true });
+    });
   });
+
+  if (filterStatus) {
+    filterStatus.textContent = filter === 'all'
+      ? `Showing all ${memeGalleryData.length} reactions.`
+      : `Showing ${entries.length} ${filter} reactions.`;
+  }
 }
+
+filterButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    const filter = button.dataset.filter;
+    filterButtons.forEach((item) => {
+      const active = item === button;
+      item.classList.toggle('is-active', active);
+      item.setAttribute('aria-pressed', String(active));
+    });
+    renderGallery(filter);
+  });
+});
 
 shuffleButton?.addEventListener('click', updateMeme);
 updateMeme();

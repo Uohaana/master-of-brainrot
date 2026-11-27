@@ -3,24 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chaos Club // Meme Vault</title>
+    <meta name="description" content="The Master of Brainrot meme vault: a filterable archive of SON, SIGMA, 67, and DAB energy." />
+    <title>Master of Brainrot // Meme Vault</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="page-glow"></div>
 
     <header class="topbar">
       <div class="brand">
         <span class="brand-mark">ಠ_ಠ</span>
-        <span>Chaos Club</span>
+        <span>Master of Brainrot</span>
       </div>
 
       <nav class="nav" aria-label="Main navigation">
         <a href="index.html">Home</a>
-        <a href="memes.html">Memes</a>
+        <a href="memes.html" aria-current="page">Memes</a>
         <a href="gallery.html">Gallery</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
@@ -29,7 +31,7 @@
       <a class="nav-button" href="contact.html">Book the weirdness</a>
     </header>
 
-    <main class="page-shell">
+    <main id="main-content" class="page-shell">
       <section class="page-hero">
         <p class="eyebrow">60+ MEME REACTIONS • SIGMA BOI ENERGY • SON MEME MODE</p>
         <h1>We <span class="accent">collect chaos</span> like it’s a sport.</h1>
@@ -38,13 +40,21 @@
         </p>
       </section>
 
+      <div class="filter-bar" role="group" aria-label="Filter memes by category">
+        <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Everything</button>
+        <button class="filter-button" type="button" data-filter="SON" aria-pressed="false">SON</button>
+        <button class="filter-button" type="button" data-filter="SIGMA" aria-pressed="false">SIGMA</button>
+        <button class="filter-button" type="button" data-filter="67" aria-pressed="false">67</button>
+        <button class="filter-button" type="button" data-filter="DAB" aria-pressed="false">DAB</button>
+      </div>
+      <p class="filter-status" data-filter-status>Showing every flavour of nonsense.</p>
       <section class="meme-grid" id="meme-vault" aria-label="Meme vault"></section>
     </main>
 
     <footer class="footer">
       <div class="brand small">
         <span class="brand-mark">ಠ_ಠ</span>
-        <span>Chaos Club</span>
+        <span>Master of Brainrot</span>
       </div>
       <p>Built for people who know the internet is a circus and still want better branding.</p>
     </footer>
