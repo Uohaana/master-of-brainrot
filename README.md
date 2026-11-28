@@ -1,12 +1,12 @@
 # Master of Brainrot
 
-A tiny internet clubhouse for people who think a little chaos makes the best first impression.
+A small meme site for people who think a little chaos is better than another perfectly polished landing page.
 
-Master of Brainrot is a loud, playful static site built around memes, deadpan copy, and the slightly serious belief that a brand should have a pulse. It is part meme vault, part creative-studio landing page, and part experiment in making a website feel like a person made it.
+I built Master of Brainrot as a loud, playful static site with memes, deadpan copy, and a live phrase generator. It is part meme vault and part landing page, but mostly it is an excuse to make something that does not look like every other “clean and modern” website.
 
 ![Master of Brainrot homepage](images2.png)
 
-There is no framework ceremony here. It is plain HTML, CSS, and JavaScript, with no build pipeline to babysit.
+It is plain HTML, CSS, and JavaScript. There is no framework or build pipeline to set up.
 
 ---
 
@@ -95,7 +95,7 @@ const memeGalleryData = [
 ];
 ```
 
-Add a phrase to `memePhrases`, or add a new `tag` and matching filter button if the internet has invented another dialect since this README was written.
+Add a phrase to `memePhrases`, or add a new `tag` and matching filter button if the internet invents another dialect.
 
 The main design tokens are at the top of `styles.css`, so colours, shadows, spacing, and other visual decisions can be changed without hunting through every page.
 
@@ -113,7 +113,7 @@ If you fork this for a public launch, replace third-party images with assets you
 
 Because “clean and modern” is not the same thing as memorable.
 
-This started as an experiment in making a web experience that feels like someone is actually behind it: a little self-aware, slightly overconfident, and still clear enough to use. It is not trying to explain internet culture or become the final word on memes. It is just trying to make you grin before you reach the call to action.
+I wanted the site to feel like someone had actually made it, instead of filling in a generic template. It is not trying to explain internet culture or be the final word on memes. If it makes you grin before you reach the call to action, it has done its job.
 
 ---
 
