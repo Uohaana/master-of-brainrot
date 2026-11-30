@@ -1,44 +1,48 @@
 # Master of Brainrot
 
-A small meme site for people who think a little chaos is better than another perfectly polished landing page.
+## What this project is:
 
-I built Master of Brainrot as a loud, playful static site with memes, deadpan copy, and a live phrase generator. It is part meme vault and part landing page, but mostly it is an excuse to make something that does not look like every other “clean and modern” website.
+Master of Brainrot is a static meme website that I built with HTML, CSS and JavaScript. It has memes, deadpan copy, a phrase generator and different meme categories.
+
+It is meant to be playful and a little chaotic. It is not trying to look like a normal corporate website.
 
 ![Master of Brainrot homepage](images2.png)
 
-It is plain HTML, CSS, and JavaScript. There is no framework or build pipeline to set up.
+## What the website includes:
 
----
+The homepage: It has a phrase generator that gives the user another insult or meme phrase.
 
-## What it can do
+The Meme Vault: It shows the meme content and lets the user filter it by category.
 
-- Generate a new insult or meme phrase from the homepage
-- Browse the Meme Vault and Gallery
-- Filter memes by `SON`, `SIGMA`, `67`, `DAB`, `GEN Z`, `GEN ALPHA`, and `BRAINROT`
-- Open gallery cards and inspect the images
-- Keep the same visual language across the About and Contact pages
-- Work on desktop, tablet, and mobile screens
-- Provide visible focus states and a skip-to-content link
-- Lazy-load gallery images and fall back gracefully when an image is unavailable
-- Deploy directly to Vercel as a static site
+The Gallery: It shows the images in a gallery that can also be filtered.
 
----
+The categories: `SON`, `SIGMA`, `67`, `DAB`, `GEN Z`, `GEN ALPHA` and `BRAINROT`.
 
-## Controls
+The other pages: There are About and Contact pages that use the same design.
+
+The responsive part: The website works on desktop, tablet and mobile screens.
+
+The accessibility part: It has focus states, a skip-to-content link, lazy-loaded images and a fallback for unavailable images.
+
+The deployment part: It can be hosted on Vercel as a static website and does not need a server.
+
+## Why it matters:
+
+I wanted to make a website that feels like somebody actually made it instead of using the same clean template again. The website is still simple to use even though the content is chaotic.
+
+## Controls:
 
 | Action | How |
 | --- | --- |
 | Browse pages | Use the navigation in the top bar |
-| Shuffle the vibe | Click **Generate another insult** on the homepage |
-| Filter the vault | Choose a category on the Memes or Gallery page |
+| Get another phrase | Click **Generate another insult** on the homepage |
+| Filter memes | Select a category on the Memes or Gallery page |
 | Open an image | Click any gallery card |
 | Skip navigation | Press `Tab`, then choose **Skip to content** |
 
----
+## Running the project:
 
-## Running it locally
-
-You need Python 3.8+ and a modern browser. Any static file server will work.
+You need Python 3.8+ and a modern browser.
 
 ```bash
 git clone https://github.com/Uohaana/master-of-brainrot.git
@@ -52,38 +56,35 @@ Then open:
 http://localhost:8000
 ```
 
-There is also a tiny npm shortcut:
+There is also an npm command:
 
 ```bash
 npm run dev
 ```
 
-There is no compile step. `npm run build` is intentionally a no-op because the files in the repository are already the deployable site.
+There is no compile step. `npm run build` is a no-op because the repository files are already the website.
 
----
-
-## Project layout
+## Project structure:
 
 ```text
 .
-├── index.html      homepage and live meme meter
-├── memes.html      filterable meme vault
-├── gallery.html    filterable image wall
-├── about.html      the why behind the project
-├── contact.html    contact and collaboration page
-├── styles.css      shared visual system and responsive layout
-├── main.js         phrase generator, filters, and gallery rendering
-├── images.png      local reaction image
-├── images2.png     local reaction image used in project materials
-├── assets/memes/   local Gen Z, Gen Alpha, and brainrot images
-└── vercel.json     static deployment configuration
+├── index.html      Homepage and phrase generator
+├── memes.html      Filterable meme vault
+├── gallery.html    Filterable image wall
+├── about.html      The reason behind the project
+├── contact.html    Contact and collaboration page
+├── styles.css      Shared visual system and responsive layout
+├── main.js         Phrase generator, filters and gallery rendering
+├── images.png      Local reaction image
+├── images2.png     Local reaction image used in the README
+├── assets/memes/   Local Gen Z, Gen Alpha and brainrot images
+├── package.json    Dev and build commands
+└── vercel.json     Static deployment configuration
 ```
 
----
+## Making your own version:
 
-## Making your own version
-
-Most of the fun is in `main.js`. The content arrays near the top control the gallery:
+The main content is inside `main.js`. The gallery data looks like this:
 
 ```js
 const memeGalleryData = [
@@ -95,30 +96,23 @@ const memeGalleryData = [
 ];
 ```
 
-Add a phrase to `memePhrases`, or add a new `tag` and matching filter button if the internet invents another dialect.
+To add content:
 
-The main design tokens are at the top of `styles.css`, so colours, shadows, spacing, and other visual decisions can be changed without hunting through every page.
+1. Add another phrase to `memePhrases`.
+2. Add a new item to `memeGalleryData`.
+3. Add a new `tag` if you need another category.
+4. Add a matching filter button if you added a new category.
 
----
+The main colors, shadows and spacing are near the top of `styles.css`.
 
-## A note about the images
+## Image note:
 
-The original gallery still includes a few image URLs from Imgflip and Know Your Meme. The newer Gen Z, Gen Alpha, and brainrot images live locally in `assets/memes/`, which keeps those cards working without a remote meme API.
+Some of the older gallery images use URLs from Imgflip and Know Your Meme. The newer Gen Z, Gen Alpha and brainrot images are stored locally inside `assets/memes/`.
 
-If you fork this for a public launch, replace third-party images with assets you own or have permission to use. The JavaScript includes a fallback so one missing image does not take down the whole page.
+If this project is used publicly, replace any third-party images with images that you own or have permission to use. The JavaScript has a fallback so one missing image does not break the page.
 
----
+## Important note:
 
-## Why it exists
+This project is built with HTML, CSS and JavaScript by [Uohaana](https://github.com/Uohaana).
 
-Because “clean and modern” is not the same thing as memorable.
-
-I wanted the site to feel like someone had actually made it, instead of filling in a generic template. It is not trying to explain internet culture or be the final word on memes. If it makes you grin before you reach the call to action, it has done its job.
-
----
-
-## Credits
-
-Built with HTML, CSS, and JavaScript by [Uohaana](https://github.com/Uohaana).
-
-MIT licensed.
+It uses the MIT License.
